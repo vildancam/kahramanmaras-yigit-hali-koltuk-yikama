@@ -55,7 +55,7 @@ WhatsApp numarası iki şekilde değiştirilebilir:
 2. Başlangıç varsayılanı için proje kökünde `.env` dosyası oluşturup aşağıdaki değişkeni ekleyin:
 
 ```bash
-VITE_WHATSAPP_NUMBER=905300000000
+VITE_WHATSAPP_NUMBER=905423600489
 ```
 
 Numara ülke koduyla ve boşluksuz yazılmalıdır.

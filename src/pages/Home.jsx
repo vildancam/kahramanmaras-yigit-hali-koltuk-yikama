@@ -1,29 +1,24 @@
 import {
-  BadgeCheck,
   Building2,
   Camera,
-  CheckCircle2,
   Clock,
-  Droplets,
   HeartHandshake,
   MapPin,
   Phone,
   ShieldCheck,
   Sparkles,
-  Timer,
   Truck,
   Users,
   Wallet,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import logo from '../assets/logo.png'
 import banner from '../assets/images/banner.png'
 import ContactForm from '../components/ContactForm'
 import Gallery from '../components/Gallery'
+import HeroSlider from '../components/HeroSlider'
 import Reveal from '../components/Reveal'
 import ServiceCard from '../components/ServiceCard'
-import { formatPhone, getWhatsAppUrl } from '../utils/config'
-import playClickSound from '../utils/playClickSound'
+import { formatPhone, getCallUrl, getInstagramUrl } from '../utils/config'
 import { getGallery, getServices, getSettings } from '../utils/storage'
 
 const whyItems = [
@@ -35,12 +30,6 @@ const whyItems = [
   { title: 'Müşteri Memnuniyeti', text: 'Her işte kalıcı memnuniyet hedeflenir.', Icon: HeartHandshake },
   { title: 'Yerinde ve Güvenilir Hizmet', text: 'İhtiyaca göre yerinde çözüm ve takip.', Icon: Truck },
   { title: 'Kahramanmaraş’ta Yerel Hizmet', text: 'Bölgeyi bilen hızlı ve erişilebilir ekip.', Icon: Building2 },
-]
-
-const heroHighlights = [
-  ['Halı & Koltuk', 'Derinlemesine temizlik'],
-  ['Oto İç Temizlik', 'Detaylı araç hijyeni'],
-  ['Stor & Yorgan', 'Güvenli yıkama süreci'],
 ]
 
 export default function Home() {
@@ -75,77 +64,9 @@ export default function Home() {
 
   const { settings, services, gallery } = siteData
 
-  function scrollToServices() {
-    playClickSound()
-    document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
     <>
-      <section id="home" className="relative isolate overflow-hidden bg-brand-navy text-white">
-        <img
-          src={banner}
-          alt="Profesyonel halı ve koltuk yıkama görseli"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,48,74,0.92),rgba(8,48,74,0.72)_42%,rgba(8,48,74,0.38))]" />
-        <div className="relative z-10 container-shell grid min-h-[640px] items-center gap-10 py-16 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-bold text-cyan-50 backdrop-blur">
-              <Droplets className="h-4 w-4" aria-hidden="true" />
-              Kahramanmaraş’ta profesyonel temizlik
-            </div>
-            <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
-              {settings.heroTitle}
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-cyan-50 sm:text-lg">
-              {settings.heroDescription}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                onClick={scrollToServices}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-4 text-sm font-extrabold text-brand-navy shadow-soft hover:-translate-y-0.5"
-              >
-                Hizmetlerimizi İnceleyin
-                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <a
-                href={getWhatsAppUrl(settings)}
-                target="_blank"
-                rel="noreferrer"
-                onClick={playClickSound}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 py-4 text-sm font-extrabold text-white shadow-soft hover:-translate-y-0.5 hover:bg-emerald-600"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                WhatsApp’tan Ulaşın
-              </a>
-            </div>
-            <div className="mt-10 grid gap-3 sm:grid-cols-3">
-              {heroHighlights.map(([title, text]) => (
-                <div key={title} className="rounded-lg border border-white/20 bg-white/10 p-4 backdrop-blur">
-                  <strong className="block text-sm">{title}</strong>
-                  <span className="mt-1 block text-xs text-cyan-50">{text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="hidden lg:block">
-            <div className="glass-panel rounded-lg p-5 shadow-lift">
-              <img src={logo} alt="Firma logosu" className="mx-auto h-28 w-28 object-contain" />
-              <div className="mt-5 grid gap-3">
-                {['Güvenilir ekip', 'Hijyen odaklı süreç', 'Zamanında teslimat'].map((item) => (
-                  <div key={item} className="flex items-center gap-3 rounded-lg bg-white px-4 py-3 text-brand-navy">
-                    <BadgeCheck className="h-5 w-5 text-brand-aqua" aria-hidden="true" />
-                    <span className="text-sm font-extrabold">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSlider settings={settings} banner={banner} />
 
       <section id="about" className="section-pad bg-white">
         <Reveal className="container-shell grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
@@ -191,7 +112,7 @@ export default function Home() {
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+              <ServiceCard key={service.id} service={service} settings={settings} />
             ))}
           </div>
         </Reveal>
@@ -249,17 +170,38 @@ export default function Home() {
             <div className="mt-8 grid gap-4">
               {[
                 { label: 'Firma', value: settings.firmName, Icon: Building2 },
-                { label: 'Telefon / WhatsApp', value: formatPhone(settings.phone), Icon: Phone },
+                {
+                  label: 'Telefon / WhatsApp',
+                  value: formatPhone(settings.phone),
+                  Icon: Phone,
+                  href: getCallUrl(settings),
+                },
                 { label: 'Adres', value: settings.address, Icon: MapPin },
-                { label: 'Instagram', value: settings.instagram, Icon: Camera },
-              ].map(({ label, value, Icon }) => (
+                {
+                  label: 'Instagram',
+                  value: settings.instagram,
+                  Icon: Camera,
+                  href: getInstagramUrl(settings),
+                },
+              ].map(({ label, value, Icon, href }) => (
                 <div key={label} className="flex gap-4 rounded-lg border border-slate-100 bg-brand-soft p-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white text-brand-blue shadow-sm">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
                     <strong className="text-sm text-brand-navy">{label}</strong>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">{value}</p>
+                    {href ? (
+                      <a
+                        href={href}
+                        target={href.startsWith('http') ? '_blank' : undefined}
+                        rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                        className="mt-1 block text-sm font-semibold leading-6 text-brand-blue hover:text-brand-navy"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="mt-1 text-sm leading-6 text-slate-600">{value}</p>
+                    )}
                   </div>
                 </div>
               ))}

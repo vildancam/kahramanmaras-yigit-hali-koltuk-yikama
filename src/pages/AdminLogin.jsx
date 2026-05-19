@@ -26,7 +26,7 @@ export default function AdminLogin({ onLogin }) {
     <div className="min-h-screen bg-brand-navy px-4 py-10 text-white">
       <div className="mx-auto grid min-h-[calc(100vh-80px)] w-full max-w-5xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <img src={logo} alt="Firma logosu" className="h-24 w-24 rounded-lg bg-white object-contain p-2 shadow-lift" />
+          <img src={logo} alt="Firma logosu" className="h-24 w-24 object-contain" />
           <h1 className="mt-8 text-4xl font-black leading-tight">Kahramanmaraş Yiğit Yönetim Paneli</h1>
           <p className="mt-4 max-w-md text-sm leading-7 text-cyan-100">
             Hizmetler, galeri görselleri, iletişim mesajları ve site ayarlarını tek ekrandan yönetin.
@@ -36,7 +36,7 @@ export default function AdminLogin({ onLogin }) {
         <div className="rounded-lg bg-white p-6 text-slate-800 shadow-lift sm:p-8">
           <div className="mb-6">
             <h2 className="text-2xl font-black text-brand-navy">Admin Girişi</h2>
-            <p className="mt-2 text-sm text-slate-500">Varsayılan bilgilerle giriş yapabilirsiniz.</p>
+            <p className="mt-2 text-sm text-slate-500">Yönetim paneline erişmek için giriş yapın.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="grid gap-4">
@@ -52,7 +52,7 @@ export default function AdminLogin({ onLogin }) {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   className="w-full rounded-lg border border-slate-200 py-3 pl-11 pr-4 text-sm"
-                  placeholder="admin@admin.com"
+                  placeholder="E-posta adresinizi girin"
                   autoComplete="email"
                 />
               </div>
@@ -70,7 +70,7 @@ export default function AdminLogin({ onLogin }) {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   className="w-full rounded-lg border border-slate-200 py-3 pl-11 pr-4 text-sm"
-                  placeholder="Admin.123"
+                  placeholder="Şifrenizi girin"
                   autoComplete="current-password"
                 />
               </div>

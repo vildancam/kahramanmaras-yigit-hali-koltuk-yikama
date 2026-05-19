@@ -15,6 +15,7 @@ const defaultSettings = {
   phone: SITE_DEFAULTS.phone,
   whatsapp: SITE_DEFAULTS.whatsapp,
   instagram: SITE_DEFAULTS.instagram,
+  instagramUrl: SITE_DEFAULTS.instagramUrl,
   address: SITE_DEFAULTS.address,
   heroTitle: 'Kahramanmaraş Yiğit Halı ve Koltuk Yıkama',
   heroDescription:
@@ -45,8 +46,21 @@ function writeJson(key, value) {
   window.dispatchEvent(new CustomEvent('yk-data-change', { detail: { key } }))
 }
 
+function migrateSettings(settings) {
+  const migrated = { ...settings }
+
+  if (!migrated.phone || migrated.phone === '+90 530 000 00 00') migrated.phone = SITE_DEFAULTS.phone
+  if (!migrated.whatsapp || migrated.whatsapp === '+905300000000') migrated.whatsapp = SITE_DEFAULTS.whatsapp
+  if (!migrated.instagram || migrated.instagram === '@yigithaliyikama') migrated.instagram = SITE_DEFAULTS.instagram
+  if (!migrated.address || migrated.address === 'Kahramanmaraş merkez ve çevre ilçeler') {
+    migrated.address = SITE_DEFAULTS.address
+  }
+
+  return migrated
+}
+
 export function getSettings() {
-  return { ...defaultSettings, ...readJson(STORAGE_KEYS.settings, {}) }
+  return migrateSettings({ ...defaultSettings, ...readJson(STORAGE_KEYS.settings, {}) })
 }
 
 export function saveSettings(settings) {

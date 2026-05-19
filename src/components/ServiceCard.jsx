@@ -1,11 +1,11 @@
 import { ChevronRight } from 'lucide-react'
 import IconRenderer from './IconRenderer'
+import { getCallUrl } from '../utils/config'
 import playClickSound from '../utils/playClickSound'
 
-export default function ServiceCard({ service }) {
-  function handleDetailClick() {
+export default function ServiceCard({ service, settings }) {
+  function handlePriceClick() {
     playClickSound()
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
@@ -15,14 +15,14 @@ export default function ServiceCard({ service }) {
       </div>
       <h3 className="mt-5 text-lg font-extrabold text-brand-navy">{service.title}</h3>
       <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">{service.desc}</p>
-      <button
-        type="button"
-        onClick={handleDetailClick}
-        className="mt-6 inline-flex items-center gap-2 self-start rounded-full border border-brand-aqua/25 px-4 py-2 text-sm font-bold text-brand-blue hover:border-brand-aqua hover:bg-brand-mint"
+      <a
+        href={getCallUrl(settings)}
+        onClick={handlePriceClick}
+        className="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-brand-aqua px-5 py-2.5 text-sm font-extrabold text-white shadow-sm hover:-translate-y-0.5 hover:bg-brand-blue hover:shadow-soft"
       >
-        Detaylı Bilgi
+        Fiyat Al
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
-      </button>
+      </a>
     </article>
   )
 }

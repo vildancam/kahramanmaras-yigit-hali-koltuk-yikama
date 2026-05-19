@@ -1,7 +1,7 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import logo from '../assets/logo.png'
 import services from '../data/services'
-import { formatPhone } from '../utils/config'
+import { formatPhone, getCallUrl, getInstagramUrl } from '../utils/config'
 import playClickSound from '../utils/playClickSound'
 import { getSettings } from '../utils/storage'
 
@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="container-shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.1fr]">
         <div>
           <div className="flex items-center gap-3">
-            <img src={logo} alt="Firma logosu" className="h-14 w-14 rounded-lg bg-white object-contain p-1" />
+            <img src={logo} alt="Firma logosu" className="h-14 w-14 object-contain" />
             <div>
               <h2 className="text-base font-extrabold">{settings.firmName}</h2>
               <p className="text-sm text-cyan-100">Profesyonel temizlik hizmetleri</p>
@@ -61,7 +61,9 @@ export default function Footer() {
           <ul className="mt-4 grid gap-4 text-sm text-slate-200">
             <li className="flex gap-3">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-aqua" aria-hidden="true" />
-              <span>{formatPhone(settings.phone)}</span>
+              <a href={getCallUrl(settings)} onClick={playClickSound} className="hover:text-white">
+                {formatPhone(settings.phone)}
+              </a>
             </li>
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-aqua" aria-hidden="true" />
@@ -69,7 +71,15 @@ export default function Footer() {
             </li>
             <li className="flex gap-3">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-aqua" aria-hidden="true" />
-              <span>{settings.instagram}</span>
+              <a
+                href={getInstagramUrl(settings)}
+                target="_blank"
+                rel="noreferrer"
+                onClick={playClickSound}
+                className="hover:text-white"
+              >
+                {settings.instagram}
+              </a>
             </li>
           </ul>
         </div>
