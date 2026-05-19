@@ -1,23 +1,30 @@
-import React from 'react'
-import { Routes, Route } from 'react-router-dom'
-import Home from './pages/Home'
-import AdminLogin from './pages/AdminLogin'
-import AdminDashboard from './pages/AdminDashboard'
-import Header from './components/Header'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
+import Header from './components/Header'
+import WhatsAppButton from './components/WhatsAppButton'
+import AdminDashboard from './pages/AdminDashboard'
+import Home from './pages/Home'
 
-export default function App(){
+export default function App() {
+  const location = useLocation()
+  const isAdminRoute = location.pathname.startsWith('/admin')
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1">
+    <div className="min-h-screen bg-brand-soft text-slate-800">
+      {!isAdminRoute && <Header />}
+      <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/admin" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/*" element={<AdminDashboard />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <Footer />
+      {!isAdminRoute && (
+        <>
+          <WhatsAppButton />
+          <Footer />
+        </>
+      )}
     </div>
   )
 }
